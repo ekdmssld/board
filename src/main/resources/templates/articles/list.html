@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>글 목록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div th:replace="~{layout/nav :: nav}"></div>
+<div class="container">
+    <div class="page-header">
+        <h1>글 목록</h1>
+        <a th:href="@{/articles/new}" class="btn">글쓰기</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(articles)}" class="empty-state">
+        <p>아직 작성된 글이 없습니다.</p>
+        <a th:href="@{/articles/new}" class="btn">첫글을 작성해주세요</a>
+    </div>
+
+    <table th:if="${!#lists.isEmpty(articles)}">
+        <thead>
+        <tr>
+            <th style="width: 80px;">ID</th>
+            <th>제목</th>
+            <th style="width: 150px;">작성자</th>
+            <th style="width: 180px;">작성일</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${articles}">
+            <td th:text="${a.id}">1</td>
+            <td>
+                <a th:href="@{/articles/{id}(id=${a.id})}" th:text="${a.title}">제목</a>
+            </td>
+            <td th:text="${a.author}">작성자</td>
+            <td th:text="${#temporals.format(a.createdAt, 'yyyy-MM-dd HH:mm')}">날짜</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>

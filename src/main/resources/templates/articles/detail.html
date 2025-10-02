@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>글 상세</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body style="max-width:900px;margin:40px auto;font-family:sans-serif;">
+<div th:replace="~{layout/nav :: nav}"></div>
+<h1>Mini Board</h1>
+<hr/>
+
+<h2>글 상세</h2>
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <tr>
+        <th width="20%">ID</th>
+        <td th:text="${article.id}">1</td>
+    </tr>
+    <tr>
+        <th>제목</th>
+        <td th:text="${article.title}">제목</td>
+    </tr>
+    <tr>
+        <th>작성자</th>
+        <td th:text="${article.author}">작성자</td>
+    </tr>
+    <tr>
+        <th>작성일</th>
+        <td th:text="${#temporals.format(article.createdAt, 'yyyy-MM-dd HH:mm:ss')}">날짜</td>
+    </tr>
+    <tr>
+        <th>내용</th>
+        <td th:text="${article.content}" style="white-space:pre-wrap;">내용</td>
+    </tr>
+</table>
+
+<div style="margin-top:20px;">
+    <a th:href="@{/articles}"><button>목록</button></a>
+    <a th:href="@{/articles/{id}/edit(id=${article.id})}"><button>수정</button></a>
+    <form th:action="@{/articles/{id}/delete(id=${article.id})}" method="post" style="display:inline;">
+        <button type="submit" onclick="return confirm('정말 삭제하시겠습니까?');">삭제</button>
+    </form>
+</div>
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>

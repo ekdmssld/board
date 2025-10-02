@@ -1,0 +1,16 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title} ?: 'Mini Board'">Mini Board</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body style="max-width:900px;margin:40px auto;">
+<div th:replace="~{layout/nav :: nav}"></div>
+
+<!-- 자식 템플릿 본문 -->
+<div th:insert="~{::content}"></div>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>

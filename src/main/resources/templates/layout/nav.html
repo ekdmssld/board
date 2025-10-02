@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav xmlns:th="http://www.thymeleaf.org" th:fragment="nav">
+    <div class="nav-container">
+        <a href="/articles" class="logo">
+            📝 Mini Board
+        </a>
+        <ul class="nav-links">
+            <li><a href="/articles">홈</a></li>
+            <li><a href="/articles/new">글쓰기</a></li>
+            <li><a href="/h2-console">H2 Console</a></li>
+        </ul>
+    </div>
+</nav>
+</body>
+</html>

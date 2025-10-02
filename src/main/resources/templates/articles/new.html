@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>글 작성</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body style="max-width:900px;margin:40px auto;font-family:sans-serif;">
+<div th:replace="~{layout/nav :: nav}"></div>
+<!-- 메인 컨텐츠 -->
+<div class="container">
+    <div class="page-header">
+        <h1>✏️ 글 작성</h1>
+    </div>
+
+    <form th:action="@{/articles/new}" method="post">
+        <table>
+            <tr>
+                <th style="width: 150px;">제목</th>
+                <td><input type="text" name="title" required placeholder="제목을 입력하세요"></td>
+            </tr>
+            <tr>
+                <th>작성자</th>
+                <td><input type="text" name="author" required placeholder="작성자명을 입력하세요"></td>
+            </tr>
+            <tr>
+                <th>내용</th>
+                <td><textarea name="content" required placeholder="내용을 입력하세요"></textarea></td>
+            </tr>
+        </table>
+        <div class="action-buttons">
+            <button type="submit">저장</button>
+            <a th:href="@{/articles}"><button type="button">취소</button></a>
+        </div>
+    </form>
+</div>
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>
